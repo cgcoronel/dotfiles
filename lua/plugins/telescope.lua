@@ -19,19 +19,30 @@ return {
 				entry_prefix = "  ",
 				path_display = { "smart" },
 				sorting_strategy = "ascending",
-				layout_strategy = "horizontal",
+
+				previewer = false,
+				layout_strategy = "center",
 				layout_config = {
-					horizontal = {
-						prompt_position = "top",
-						preview_width = 0.6,
-						results_width = 0.4,
-					},
-					width = 0.9,
-					height = 0.9,
+					prompt_position = "top",
+					width = 0.6,
+					height = 0.5,
 				},
-				file_ignore_patterns = { "node_modules", ".git" },
+
+				file_ignore_patterns = {
+					"node_modules",
+					"%.git/",
+				},
 			},
 			pickers = {
+				find_files = {
+					previewer = false,
+					theme = "dropdown",
+					layout_config = {
+						width = 0.6,
+						height = 0.5,
+					},
+				},
+
 				lsp_references = {
 					show_line = false,
 				},
@@ -57,13 +68,46 @@ return {
 
 		telescope.load_extension("fzf")
 
-		-- Colores más prolijos
-		vim.api.nvim_set_hl(0, "TelescopeBorder", { fg = "#333a43" })
-		vim.api.nvim_set_hl(0, "TelescopePromptPrefix", { fg = "#333a43", bg = "NONE" })
+		vim.api.nvim_set_hl(0, "TelescopeBorder", {
+			fg = "#333a43",
+		})
+
+		vim.api.nvim_set_hl(0, "TelescopePromptPrefix", {
+			fg = "#333a43",
+			bg = "NONE",
+		})
 	end,
-	keys = {
-		{ ">", ":echo 'usa: leader/'<cr>", desc = "Live grep" },
-		{ "<leader>/", "<cmd>Telescope live_grep<CR>", desc = "Live grep" },
-		{ "<leader>f", "<cmd>Telescope fd<CR>", desc = "Find file (fd)" },
-	},
+
+    keys = {
+    {
+        "<leader>f",
+        function()
+            require("telescope.builtin").find_files(
+                require("telescope.themes").get_dropdown({
+                    previewer = false,
+                    layout_config = {
+                        width = 0.6,
+                        height = 0.5,
+                    },
+                })
+            )
+        end,
+        desc = "Find files",
+    },
+    {
+        "<leader>/",
+        function()
+            require("telescope.builtin").live_grep(
+                require("telescope.themes").get_dropdown({
+                    previewer = false,
+                    layout_config = {
+                        width = 0.8,
+                        height = 0.6,
+                    },
+                })
+            )
+        end,
+        desc = "Live grep",
+    },
+},
 }
