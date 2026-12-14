@@ -47,7 +47,7 @@ xp() {
 
   row=$(printf '%s\n' "${(@o)choices}" | FZF_DEFAULT_OPTS= FZF_DEFAULT_OPTS_FILE= command fzf \
     --height=70% --layout=reverse --border=rounded \
-    --border-label=' Proyectos de Xepelin ' --prompt=' Buscar › ' \
+    --border-label=' Github Projects ' --prompt=' › ' \
     --header='↑↓ elegir   Enter abrir   Esc cancelar' \
     --delimiter=$'\t' --with-nth=2.. --no-multi \
     --pointer='▸' --color='bg+:#292d38,fg+:#ffd6cc,hl:#ff9e89,hl+:#ff9e89,border:#536273,pointer:#ff826e,prompt:#ff826e,info:#a2afc0' \
