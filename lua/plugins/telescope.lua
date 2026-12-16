@@ -13,37 +13,25 @@ return {
 		local telescope = require("telescope")
 
 		telescope.setup({
-			defaults = {
+			-- Every picker uses the dropdown look: centered, prompt on top, no preview
+			defaults = require("telescope.themes").get_dropdown({
 				selection_caret = "  ",
 				entry_prefix = "  ",
 				path_display = { "smart" },
-				sorting_strategy = "ascending",
-
 				previewer = false,
-				layout_strategy = "center",
-				layout_config = {
-					prompt_position = "top",
-					width = 0.6,
-					height = 0.5,
-				},
-
+				layout_config = { width = 0.6, height = 0.5 },
 				file_ignore_patterns = {
 					"node_modules",
 					"%.git/",
 				},
-			},
+			}),
 			pickers = {
+				-- gr in lspconfig.lua
 				lsp_references = {
 					show_line = false,
 				},
-				lsp_definitions = {
-					show_line = false,
-				},
-				lsp_implementations = {
-					show_line = false,
-				},
-				lsp_declarations = {
-					show_line = false,
+				live_grep = {
+					layout_config = { width = 0.8, height = 0.6 },
 				},
 			},
 			extensions = {
@@ -67,25 +55,7 @@ return {
 	end,
 
 	keys = {
-		{
-			"<leader>f",
-			function()
-				require("telescope.builtin").find_files(require("telescope.themes").get_dropdown({
-					previewer = false,
-					layout_config = { width = 0.6, height = 0.5 },
-				}))
-			end,
-			desc = "Find files",
-		},
-		{
-			"<leader>/",
-			function()
-				require("telescope.builtin").live_grep(require("telescope.themes").get_dropdown({
-					previewer = false,
-					layout_config = { width = 0.8, height = 0.6 },
-				}))
-			end,
-			desc = "Live grep",
-		},
+		{ "<leader>f", "<cmd>Telescope find_files<CR>", desc = "Find files" },
+		{ "<leader>/", "<cmd>Telescope live_grep<CR>", desc = "Live grep" },
 	},
 }

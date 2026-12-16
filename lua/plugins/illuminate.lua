@@ -8,10 +8,7 @@ return {
 			providers = { "lsp" },
 		},
 		filetypes_denylist = {
-			"NvimTree",
 			"TelescopePrompt",
-			"alpha",
-			"dashboard",
 			"help",
 			"markdown",
 			"gitcommit",

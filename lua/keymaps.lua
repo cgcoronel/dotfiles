@@ -15,8 +15,6 @@ map("n", "<leader>w", vim.cmd.w, opts)
 -- move between windows
 map("n", "<C-L>", "<C-W><C-L>")
 map("n", "<C-H>", "<C-W><C-H>")
-map("i", "<C-L>", "<Esc><C-W><C-L>")
-map("i", "<C-H>", "<Esc><C-W><C-H>")
 
 map("n", "<C-J>", "<C-W><C-J>")
 map("n", "<C-K>", "<C-W><C-K>")
@@ -24,10 +22,8 @@ map("i", "<C-J>", "<Esc><C-W><C-J>")
 map("i", "<C-K>", "<Esc><C-W><C-K>")
 
 -- move start and end of line
-map("n", "gl", "$")
-map("n", "gh", "0")
-map("v", "gl", "$")
-map("v", "gh", "0")
+map({ "n", "x" }, "gl", "$")
+map({ "n", "x" }, "gh", "0")
 
 -- clean search
 map("n", "<leader><space>", "<cmd>nohlsearch<CR>", opts)
@@ -48,6 +44,7 @@ map("n", "cp", function()
 	vim.api.nvim_echo({ { "copied " .. path } }, false, {})
 end, opts)
 
-map("v", "p", '"_dP')
+-- Visual P pastes without yanking the replaced text
+map("x", "p", "P")
 
 map("n", "<leader>D", "<cmd>windo diffthis<CR>", opts)

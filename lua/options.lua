@@ -2,9 +2,7 @@ local opt = vim.opt
 
 opt.number = true
 opt.relativenumber = true
-opt.cursorline = false
 opt.signcolumn = "auto"
-opt.termguicolors = true
 opt.wrap = false
 opt.scrolloff = 5
 
@@ -15,14 +13,11 @@ opt.smartindent = true
 
 opt.ignorecase = true
 opt.smartcase = true
-opt.incsearch = true
 
-opt.lazyredraw = true
 opt.updatetime = 250
 opt.timeoutlen = 400
 
 opt.undofile = true
-opt.backup = false
 opt.writebackup = false
 
 opt.clipboard = "unnamedplus"
