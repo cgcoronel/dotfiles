@@ -18,7 +18,7 @@ return {
 				selection_caret = "  ",
 				entry_prefix = "  ",
 				path_display = { "smart" },
-				previewer = false,
+				preview = false,
 				layout_config = { width = 0.6, height = 0.5 },
 				file_ignore_patterns = {
 					"node_modules",
@@ -31,7 +31,18 @@ return {
 					show_line = false,
 				},
 				live_grep = {
-					layout_config = { width = 0.8, height = 0.6 },
+					-- The only picker with a preview, to see each match in context:
+					-- results on the left, preview on the right
+					preview = { hide_on_startup = false },
+					layout_strategy = "horizontal",
+					layout_config = {
+						prompt_position = "top",
+						width = 0.9,
+						height = 0.8,
+						preview_width = 0.55,
+					},
+					-- The dropdown borders join the prompt to the results, which only fits the center layout
+					borderchars = { "─", "│", "─", "│", "╭", "╮", "╯", "╰" },
 				},
 			},
 			extensions = {
