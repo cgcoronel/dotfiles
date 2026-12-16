@@ -8,6 +8,8 @@ return {
 				"--no-ignore",
 				"--absolute-path",
 				"--prune",
+				"--max-depth",
+				"4",
 				"--exclude",
 				"node_modules",
 				"--format",
