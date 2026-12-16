@@ -1,53 +1,63 @@
-local opts = { noremap = true, silent = true }
-local on_attach = function(_, bufnr)
-	opts.buffer = bufnr
-	local map = vim.keymap.set
-
-	map("n", "gf", vim.lsp.buf.definition, opts)
-	map("n", "gi", vim.lsp.buf.implementation, opts)
-	map("n", "gr", vim.lsp.buf.references, opts)
-	map("n", "L", "<cmd>lua vim.lsp.buf.hover()<CR>", opts) -- hover es flotante, no usa Telescope
-end
-
 return {
 	"neovim/nvim-lspconfig",
 	event = { "BufReadPre", "BufNewFile" },
 	dependencies = {
-		"mason-org/mason.nvim",
 		"hrsh7th/cmp-nvim-lsp",
 		{ "antosha417/nvim-lsp-file-operations", config = true },
 	},
 	config = function()
-		local lspconfig = require("lspconfig")
-		local cmp_nvim_lsp = require("cmp_nvim_lsp")
+		local group = vim.api.nvim_create_augroup("user_lsp", {})
 
-		local capabilities = cmp_nvim_lsp.default_capabilities()
+		-- Servers installed by mason must be found even before mason loads (VeryLazy)
+		local mason_bin = vim.fn.stdpath("data") .. "/mason/bin"
+		if not vim.env.PATH:find(mason_bin, 1, true) then
+			vim.env.PATH = mason_bin .. ":" .. vim.env.PATH
+		end
 
-		vim.diagnostic.config({
-			virtual_text = false,
+		vim.diagnostic.config({ virtual_text = false })
+
+		-- Show line diagnostics in a float when the cursor rests
+		vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+			group = group,
+			callback = function()
+				vim.diagnostic.open_float(nil, { focus = false })
+			end,
 		})
 
-		-- Show line diagnostics automatically in hover window
-		vim.o.updatetime = 250
-		vim.cmd([[autocmd CursorHold,CursorHoldI * lua vim.diagnostic.open_float(nil, {focus=false})]])
+		vim.api.nvim_create_autocmd("LspAttach", {
+			group = group,
+			callback = function(args)
+				local client = vim.lsp.get_client_by_id(args.data.client_id)
+				-- Skip clients without navigation (none-ls) so gf keeps working elsewhere
+				if not client or not client:supports_method("textDocument/definition") then
+					return
+				end
 
-		lspconfig["ts_ls"].setup({
-			capabilities = capabilities,
-			on_attach = on_attach,
+				local opts = { buffer = args.buf, silent = true }
+				local map = vim.keymap.set
+
+				map("n", "gf", vim.lsp.buf.definition, opts)
+				map("n", "gi", vim.lsp.buf.implementation, opts)
+				-- nowait: otherwise the built-in grr/grn/gra/gri/grt/grx make gr wait for timeoutlen
+				map("n", "gr", vim.lsp.buf.references, vim.tbl_extend("force", opts, { nowait = true }))
+				map("n", "L", vim.lsp.buf.hover, opts)
+			end,
 		})
 
-		lspconfig["lua_ls"].setup({
-			capabilities = capabilities,
-			on_attach = on_attach,
+		vim.lsp.config("*", {
+			capabilities = require("cmp_nvim_lsp").default_capabilities(),
+		})
+
+		vim.lsp.config("lua_ls", {
 			settings = {
 				Lua = {
-					diagnostics = {
-						globals = { "vim" },
-					},
+					diagnostics = { globals = { "vim" } },
 					workspace = { checkThirdParty = false },
 					telemetry = { enable = false },
 				},
 			},
 		})
+
+		vim.lsp.enable({ "ts_ls", "lua_ls" })
 	end,
 }

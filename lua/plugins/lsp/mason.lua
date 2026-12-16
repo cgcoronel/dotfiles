@@ -1,20 +1,15 @@
 return {
 	"mason-org/mason.nvim",
-	dependencies = {
-        "mason-org/mason-lspconfig.nvim",
-		"nvim-lua/plenary.nvim",
-	},
+	-- Only installs missing servers, so it loads after the UI; lspconfig.lua puts its bin on PATH
+	event = "VeryLazy",
+	cmd = { "Mason", "MasonInstall", "MasonUpdate" },
+	dependencies = { "mason-org/mason-lspconfig.nvim" },
 	config = function()
-		local mason = require("mason")
-		local mason_lspconfig = require("mason-lspconfig")
-
-		mason.setup()
-		mason_lspconfig.setup({
-			ensure_installed = {
-				"ts_ls",
-				"lua_ls",
-			},
-			automatic_installation = true,
+		require("mason").setup()
+		require("mason-lspconfig").setup({
+			ensure_installed = { "ts_ls", "lua_ls" },
+			-- Servers are enabled explicitly in lspconfig.lua
+			automatic_enable = false,
 		})
 	end,
 }

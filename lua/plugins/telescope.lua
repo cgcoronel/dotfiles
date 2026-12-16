@@ -1,6 +1,5 @@
 return {
 	"nvim-telescope/telescope.nvim",
-	branch = "0.1.x",
 	cmd = "Telescope",
 	dependencies = {
 		"nvim-lua/plenary.nvim",
@@ -34,15 +33,6 @@ return {
 				},
 			},
 			pickers = {
-				find_files = {
-					previewer = false,
-					theme = "dropdown",
-					layout_config = {
-						width = 0.6,
-						height = 0.5,
-					},
-				},
-
 				lsp_references = {
 					show_line = false,
 				},
@@ -78,36 +68,26 @@ return {
 		})
 	end,
 
-    keys = {
-    {
-        "<leader>f",
-        function()
-            require("telescope.builtin").find_files(
-                require("telescope.themes").get_dropdown({
-                    previewer = false,
-                    layout_config = {
-                        width = 0.6,
-                        height = 0.5,
-                    },
-                })
-            )
-        end,
-        desc = "Find files",
-    },
-    {
-        "<leader>/",
-        function()
-            require("telescope.builtin").live_grep(
-                require("telescope.themes").get_dropdown({
-                    previewer = false,
-                    layout_config = {
-                        width = 0.8,
-                        height = 0.6,
-                    },
-                })
-            )
-        end,
-        desc = "Live grep",
-    },
-},
+	keys = {
+		{
+			"<leader>f",
+			function()
+				require("telescope.builtin").find_files(require("telescope.themes").get_dropdown({
+					previewer = false,
+					layout_config = { width = 0.6, height = 0.5 },
+				}))
+			end,
+			desc = "Find files",
+		},
+		{
+			"<leader>/",
+			function()
+				require("telescope.builtin").live_grep(require("telescope.themes").get_dropdown({
+					previewer = false,
+					layout_config = { width = 0.8, height = 0.6 },
+				}))
+			end,
+			desc = "Live grep",
+		},
+	},
 }

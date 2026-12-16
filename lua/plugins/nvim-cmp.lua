@@ -14,6 +14,19 @@ return {
 
 		require("luasnip.loaders.from_vscode").lazy_load()
 
+		-- Jump between snippet placeholders; outside a snippet, move between windows as before
+		local function jump_or_move(dir, wincmd)
+			return function()
+				if luasnip.locally_jumpable(dir) then
+					luasnip.jump(dir)
+				else
+					vim.api.nvim_feedkeys(vim.keycode("<Esc><C-w>" .. wincmd), "n", false)
+				end
+			end
+		end
+		vim.keymap.set({ "i", "s" }, "<C-l>", jump_or_move(1, "l"), { silent = true })
+		vim.keymap.set({ "i", "s" }, "<C-h>", jump_or_move(-1, "h"), { silent = true })
+
 		cmp.setup({
 			completion = {
 				completeopt = "menu,menuone,preview,noselect",

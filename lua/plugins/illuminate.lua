@@ -27,15 +27,9 @@ return {
 		end
 
 		map(";", "next")
-		map("<C-;>", "prev")
+		-- "," instead of <C-;>, which iTerm does not send; flit repeats f/t with f/t
+		map(",", "prev")
 
-		vim.cmd([[
-	       hi IlluminatedWordRead gui=none guifg=none guibg=#272932
-	     ]])
-
-		local stat = vim.loop.fs_stat(vim.api.nvim_buf_get_name(0))
-		if stat and stat.size > 500000 then
-			vim.b.illuminate_disable = true
-		end
+		vim.api.nvim_set_hl(0, "IlluminatedWordRead", { bg = "#272932" })
 	end,
 }

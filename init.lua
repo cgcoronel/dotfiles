@@ -1,6 +1,6 @@
 local lazy_path = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 
-if not vim.loop.fs_stat(lazy_path) then
+if not vim.uv.fs_stat(lazy_path) then
 	vim.fn.system({
 		"git",
 		"clone",
@@ -12,16 +12,6 @@ if not vim.loop.fs_stat(lazy_path) then
 end
 vim.opt.rtp:prepend(lazy_path)
 
-local opts = {
-	checker = { enabled = true, notify = false },
-	change_detection = { notify = false },
-	performance = {
-		cache = {
-			enabled = true,
-		},
-	},
-}
-
 require("options")
 require("keymaps")
 require("netrw")
@@ -29,4 +19,20 @@ require("netrw")
 require("lazy").setup({
 	{ import = "plugins" },
 	{ import = "plugins.lsp" },
-}, opts)
+}, {
+	checker = { enabled = true, notify = false },
+	change_detection = { notify = false },
+	performance = {
+		rtp = {
+			-- netrw stays enabled: it is the file explorer (lua/netrw.lua)
+			disabled_plugins = {
+				"gzip",
+				"tarPlugin",
+				"zipPlugin",
+				"tohtml",
+				"tutor",
+				"rplugin",
+			},
+		},
+	},
+})

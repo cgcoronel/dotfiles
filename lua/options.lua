@@ -6,7 +6,7 @@ opt.cursorline = false
 opt.signcolumn = "auto"
 opt.termguicolors = true
 opt.wrap = false
-vim.opt.scrolloff = 5
+opt.scrolloff = 5
 
 opt.expandtab = true
 opt.shiftwidth = 4
@@ -18,7 +18,7 @@ opt.smartcase = true
 opt.incsearch = true
 
 opt.lazyredraw = true
-opt.updatetime = 100
+opt.updatetime = 250
 opt.timeoutlen = 400
 
 opt.undofile = true
@@ -28,14 +28,10 @@ opt.writebackup = false
 opt.clipboard = "unnamedplus"
 opt.ttimeoutlen = 0
 
-vim.g.minimal_italic_functions = 1
-vim.g.minimal_transparent_background = 1
-
-vim.api.nvim_create_autocmd("BufEnter", {
-	pattern = "*",
-	command = "setlocal formatoptions-=o",
+-- ftplugins re-add "o" on FileType, so it has to be removed after them
+vim.api.nvim_create_autocmd("FileType", {
+	group = vim.api.nvim_create_augroup("user_formatoptions", {}),
+	callback = function()
+		vim.opt_local.formatoptions:remove("o")
+	end,
 })
-
-vim.keymap.set("n", "<C-j>", "<Nop>", { noremap = true, silent = true })
-vim.keymap.set("i", "<C-j>", "<Nop>", { noremap = true, silent = true })
-vim.keymap.set("v", "<C-j>", "<Nop>", { noremap = true, silent = true })

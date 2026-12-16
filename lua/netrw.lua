@@ -4,7 +4,7 @@ local netrw_options = {
 	netrw_list_hide = ".*\\.DS_Store,.\\.vscode,node_modules",
 	netrw_hide = 1,
 	netrw_fastbrowse = 0,
-	netrw_bufsettings = "nonu noma nomod nobl nowrap ro nu",
+	netrw_bufsettings = "noma nomod nobl nowrap ro nu",
 	netrw_banner = 0,
 }
 
@@ -16,7 +16,7 @@ vim.cmd([[
 function! CopyFile()
   let file = expand("%:p") . netrw#Call('NetrwGetWord')
   let newfile = input('Copy file: ', file)
-  silent execute '!cp' file newfile
+  silent execute '!cp' shellescape(file) shellescape(newfile)
 endfunction
 
 hi! link netrwMarkFile Search
