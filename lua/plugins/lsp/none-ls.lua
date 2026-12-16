@@ -34,7 +34,11 @@ return {
 				formatting.prettierd.with({
 					filetypes = {
 						"javascript",
+						"javascriptreact",
 						"typescript",
+						"typescriptreact",
+						"css",
+						"html",
 						"json",
 						"yaml",
 						"graphql",

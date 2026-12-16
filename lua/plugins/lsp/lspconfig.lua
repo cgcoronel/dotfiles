@@ -3,7 +3,6 @@ return {
 	event = { "BufReadPre", "BufNewFile" },
 	dependencies = {
 		"hrsh7th/cmp-nvim-lsp",
-		{ "antosha417/nvim-lsp-file-operations", config = true },
 	},
 	config = function()
 		local group = vim.api.nvim_create_augroup("user_lsp", {})
@@ -39,8 +38,13 @@ return {
 				map("n", "gf", vim.lsp.buf.definition, opts)
 				map("n", "gi", vim.lsp.buf.implementation, opts)
 				-- nowait: otherwise the built-in grr/grn/gra/gri/grt/grx make gr wait for timeoutlen
-				map("n", "gr", vim.lsp.buf.references, vim.tbl_extend("force", opts, { nowait = true }))
+				map("n", "gr", function()
+					require("telescope.builtin").lsp_references()
+				end, vim.tbl_extend("force", opts, { nowait = true }))
 				map("n", "L", vim.lsp.buf.hover, opts)
+				-- gr shadows the built-in grn and gra
+				map("n", "<leader>r", vim.lsp.buf.rename, opts)
+				map({ "n", "x" }, "<leader>a", vim.lsp.buf.code_action, opts)
 			end,
 		})
 
