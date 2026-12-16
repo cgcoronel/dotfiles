@@ -58,14 +58,12 @@ return {
 
 		telescope.load_extension("fzf")
 
-		vim.api.nvim_set_hl(0, "TelescopeBorder", {
-			fg = "#333a43",
-		})
-
-		vim.api.nvim_set_hl(0, "TelescopePromptPrefix", {
-			fg = "#333a43",
-			bg = "NONE",
-		})
+		-- Transparent like the editor: catppuccin gives floats a solid background,
+		-- which showed as a dark box inside the transparent border
+		vim.api.nvim_set_hl(0, "TelescopeNormal", { link = "Normal" })
+		vim.api.nvim_set_hl(0, "TelescopeTitle", { fg = "#91938E" })
+		vim.api.nvim_set_hl(0, "TelescopeBorder", { fg = "#333a43" })
+		vim.api.nvim_set_hl(0, "TelescopePromptPrefix", { fg = "#333a43" })
 	end,
 
 	keys = {
