@@ -20,6 +20,8 @@ end
 return {
 	"nvimtools/none-ls.nvim",
 	event = { "BufReadPre", "BufNewFile" },
+	-- eslint_d moved out of none-ls core into none-ls-extras
+	dependencies = { "nvimtools/none-ls-extras.nvim" },
 	config = function()
 		local null_ls = require("null-ls")
 
@@ -27,9 +29,29 @@ return {
 
 		local formatting = null_ls.builtins.formatting
 
+		-- Only in projects with their own ESLint config; elsewhere eslint_d reports a missing config
+		local eslint_opts = {
+			condition = function(utils)
+				return utils.root_has_file({
+					"eslint.config.js",
+					"eslint.config.mjs",
+					"eslint.config.cjs",
+					"eslint.config.ts",
+					".eslintrc",
+					".eslintrc.js",
+					".eslintrc.cjs",
+					".eslintrc.json",
+					".eslintrc.yml",
+					".eslintrc.yaml",
+				})
+			end,
+		}
+
 		null_ls.setup({
 			root_dir = null_ls_utils.root_pattern(".null-ls-root", "Makefile", ".git", "package.json"),
 			sources = {
+				require("none-ls.diagnostics.eslint_d").with(eslint_opts),
+				require("none-ls.code_actions.eslint_d").with(eslint_opts),
 				formatting.stylua,
 				formatting.prettierd.with({
 					filetypes = {

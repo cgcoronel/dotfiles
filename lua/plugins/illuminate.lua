@@ -24,7 +24,7 @@ return {
 		end
 
 		map(";", "next")
-		-- "," instead of <C-;>, which iTerm does not send; flit repeats f/t with f/t
+		-- "," instead of <C-;>, which iTerm does not send; flash repeats f/t with f/t
 		map(",", "prev")
 
 		vim.api.nvim_set_hl(0, "IlluminatedWordRead", { bg = "#272932" })
