@@ -11,10 +11,6 @@ return {
 				changedelete = { text = "~" },
 				untracked = { text = "┆" },
 			},
-			signcolumn = true,
-			watch_gitdir = {
-				follow_files = true,
-			},
 			attach_to_untracked = true,
 			-- Buffer-local, so <CR> keeps working in quickfix, help and other non-file buffers
 			on_attach = function(bufnr)

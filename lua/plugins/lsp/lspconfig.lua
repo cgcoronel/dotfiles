@@ -13,8 +13,6 @@ return {
 			vim.env.PATH = mason_bin .. ":" .. vim.env.PATH
 		end
 
-		vim.diagnostic.config({ virtual_text = false })
-
 		-- Show line diagnostics in a float when the cursor rests
 		vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
 			group = group,

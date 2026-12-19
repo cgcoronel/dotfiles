@@ -23,6 +23,7 @@ hi! link netrwMarkFile Search
 augroup netrw_mapping
   autocmd!
   autocmd filetype netrw call NetrwMapping()
+  autocmd FileType netrw setl bufhidden=wipe
 augroup END
 
 function! NetrwMapping() abort
@@ -35,8 +36,6 @@ function! NetrwMapping() abort
   nmap <buffer> <nowait> <C-L> <C-W><C-L>
   nmap <buffer> <nowait> <C-H> <C-W><C-H>
 endfunction
-
-autocmd FileType netrw setl bufhidden=wipe
 
 nnoremap <silent> <Leader>e :let @/=expand("%:t") <Bar> execute 'Explore' expand("%:h") <Bar> normal n<CR>
 ]])

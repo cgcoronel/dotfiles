@@ -17,16 +17,14 @@ return {
 	config = function(_, opts)
 		require("illuminate").configure(opts)
 
-		local function map(key, dir, buffer)
+		local function map(key, dir)
 			vim.keymap.set("n", key, function()
 				require("illuminate")["goto_" .. dir .. "_reference"](false)
-			end, { desc = dir:sub(1, 1):upper() .. dir:sub(2) .. " Reference", buffer = buffer })
+			end, { desc = dir:sub(1, 1):upper() .. dir:sub(2) .. " Reference" })
 		end
 
 		map(";", "next")
 		-- "," instead of <C-;>, which iTerm does not send; flash repeats f/t with f/t
 		map(",", "prev")
-
-		vim.api.nvim_set_hl(0, "IlluminatedWordRead", { bg = "#272932" })
 	end,
 }

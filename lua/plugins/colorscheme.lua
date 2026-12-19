@@ -8,7 +8,16 @@ return {
 		require("catppuccin").setup({
 			flavour = "mocha",
 			transparent_background = true,
-			auto_integrations = true,
+			-- Explicit list: auto_integrations scanned every installed plugin on each startup
+			auto_integrations = false,
+			integrations = {
+				cmp = true,
+				flash = true,
+				gitsigns = true,
+				illuminate = { enabled = true, lsp = false },
+				mason = true,
+				telescope = true,
+			},
 
 			color_overrides = {
 				mocha = {
@@ -76,6 +85,15 @@ return {
 						fg = colors.peach,
 						italic = true,
 					},
+
+					IlluminatedWordRead = { bg = "#272932" },
+
+					-- Transparent like the editor: catppuccin gives floats a solid background,
+					-- which showed as a dark box inside the transparent border
+					TelescopeNormal = { link = "Normal" },
+					TelescopeTitle = { fg = "#91938E" },
+					TelescopeBorder = { fg = "#333a43" },
+					TelescopePromptPrefix = { fg = "#333a43" },
 				}
 			end,
 		})

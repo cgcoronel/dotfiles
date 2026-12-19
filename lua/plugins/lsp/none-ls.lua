@@ -7,8 +7,8 @@ local on_attach = function(client, bufnr)
 			buffer = bufnr,
 			callback = function()
 				vim.lsp.buf.format({
-					filter = function(client)
-						return client.name == "null-ls"
+					filter = function(c)
+						return c.name == "null-ls"
 					end,
 					bufnr = bufnr,
 				})
@@ -68,7 +68,6 @@ return {
 					},
 				}),
 			},
-			debug = false,
 			on_attach = on_attach,
 		})
 	end,

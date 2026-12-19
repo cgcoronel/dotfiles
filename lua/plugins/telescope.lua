@@ -20,10 +20,6 @@ return {
 				path_display = { "smart" },
 				preview = false,
 				layout_config = { width = 0.6, height = 0.5 },
-				file_ignore_patterns = {
-					"node_modules",
-					"%.git/",
-				},
 			}),
 			pickers = {
 				-- gr in lspconfig.lua
@@ -47,22 +43,12 @@ return {
 			},
 			extensions = {
 				fzf = {
-					fuzzy = true,
-					override_generic_sorter = true,
-					override_file_sorter = true,
 					case_mode = "ignore_case",
 				},
 			},
 		})
 
 		telescope.load_extension("fzf")
-
-		-- Transparent like the editor: catppuccin gives floats a solid background,
-		-- which showed as a dark box inside the transparent border
-		vim.api.nvim_set_hl(0, "TelescopeNormal", { link = "Normal" })
-		vim.api.nvim_set_hl(0, "TelescopeTitle", { fg = "#91938E" })
-		vim.api.nvim_set_hl(0, "TelescopeBorder", { fg = "#333a43" })
-		vim.api.nvim_set_hl(0, "TelescopePromptPrefix", { fg = "#333a43" })
 	end,
 
 	keys = {
