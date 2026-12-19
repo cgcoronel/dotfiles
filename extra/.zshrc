@@ -146,3 +146,13 @@ cwt() {
 
 # Added by the Postman CLI installer
 export PATH='/Users/Cristian/.local/bin':"$PATH"
+
+
+autoload -Uz add-zsh-hook
+
+update_iterm_path() {
+    printf '\033]1337;SetUserVar=shortPath=%s\007' \
+        "$(print -rn -- "${(%):-%2~}" | base64)"
+}
+
+add-zsh-hook precmd update_iterm_path

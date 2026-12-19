@@ -24,12 +24,18 @@ xp() {
       # fzf recibe campos separados por tab, uno por línea.
       if [[ "$repo" != *$'\t'* && "$repo" != *$'\n'* ]]; then
         name=${repo:t}
+        # Worktrees de Claude: mostrar "repo ⎇ worktree".
+        [[ "$repo" == */.claude/worktrees/* ]] && name="${repo:h:h:h:t} ⎇ ${repo:t}"
         shown=${repo/#"$HOME"/\~}
         printf -v row '%s\t%-38s  %s' "$repo" "$name" "$shown"
         choices+=("$row")
       fi
-      # Los repos se muestran como unidades. No recorrer su código.
-      [[ "$repo" != "$root" ]] && continue
+      # Los repos se muestran como unidades. No recorrer su código,
+      # salvo sus worktrees de Claude (carpeta oculta .claude/worktrees).
+      if [[ "$repo" != "$root" ]]; then
+        pending+=("$repo"/.claude/worktrees/*(N/))
+        continue
+      fi
     fi
 
     for child in "$repo"/*(N/); do
